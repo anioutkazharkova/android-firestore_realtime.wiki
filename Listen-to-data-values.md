@@ -28,3 +28,26 @@
         return postReference.observeListData<PostItem>()
     }
 ```
+
+Same with children nodes:
+```
+fun startListenToComments(postId: String, result: (Result<List<CommentItem>>) -> Unit) {
+      commentListener =  object : ValueEventListener {
+            override fun onDataChange(dataSnapshot: DataSnapshot) {
+                // Get Post object and use the values to update the UI
+                var comments: MutableList<CommentItem> = mutableListOf()
+                for (child in dataSnapshot.children) {
+                    val commentItem = child.getValue<CommentItem>()
+                    commentItem?.let { comments.add(commentItem) }
+                    result(Result.Success(comments))
+                }
+            }
+            override fun onCancelled(databaseError: DatabaseError) {
+               result(Result.Error(databaseError.toException()))
+            }
+        }
+        val commentRef = database?.child("posts").child(postId)
+            .child("comments").orderByChild("date")
+        commentRef.addValueEventListener(commentListener!!)
+    }
+```
