@@ -1,5 +1,5 @@
 ### Use transaction to update specific field
-
+```
  fun changeLike(postItem: PostItem, onCompleted: (Result<Boolean>) -> Unit) {
         val currentUser = FirebaseAuthHelper.instance.currentUser
         val postRef = database?.child("posts").child(postItem.uuid)
@@ -50,6 +50,7 @@
 ```
 
 If you need update your data, use:
+
 ```
 postRef.updateChildren(mapOf( "likeItems" to newLikes)).addOnSuccessListener {
                 onCompleted(Result.Success(true))
