@@ -64,3 +64,22 @@ inline fun<reified T> DatabaseReference.observeListData(): Flow<List<T>> =
         data
     }
 ```
+
+### Sample use
+```
+fun listenPosts() : Flow<List<PostItem>>{
+        val postReference = database?.child("posts")
+        return postReference.observeListData<PostItem>()
+    }
+```
+
+And in view model:
+```
+fun listenPosts() {
+        modelScope.launch {
+            PostDbRepository.instance.listenPosts().collect {
+                posts.value = it.toMutableList()
+            }
+        }
+    }
+```
