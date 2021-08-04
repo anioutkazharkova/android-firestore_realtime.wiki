@@ -1,6 +1,6 @@
 ### Rules Realtime Database
 
-####All access
+#### All access
 ```
   "rules": {
      ".write": true,
