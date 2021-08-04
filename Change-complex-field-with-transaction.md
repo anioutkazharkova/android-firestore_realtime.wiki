@@ -5,19 +5,9 @@ fun changeLike(postItem: PostItem, onCompleted: (Result<Boolean>) -> Unit) {
         val currentUser = FirebaseAuthHelper.instance.currentUser
         val document = FirebaseFirestore.getInstance().collection("posts").document(postItem.uuid)
         if (currentUser != null) {
-            val needLike = postItem.likeItems.filter {
-                it.userId == currentUser.uid
-            }.count() == 0
-            val like = LikeItem()
-            like.postId = postItem.uuid
-            like.userId = currentUser.uid
-            var newLikes = postItem.likeItems
-            if (needLike) {
-                newLikes.add(like)
-            } else {
-                newLikes.remove(like)
-            }
+            // Prepare you date to be updated
             FirebaseFirestore.getInstance().runTransaction { transition ->
+                //update specific fields
                 transition.update(document, "likeItems", newLikes)
                 newLikes
             }.addOnSuccessListener { result ->
